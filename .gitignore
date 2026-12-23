@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.env
+.env.*
+*.log
+*.zip
+*.fig
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+tests/protocol.cjs
+tests/rows.json
+tests/*.png
+/figma-ai-bridge-*.json

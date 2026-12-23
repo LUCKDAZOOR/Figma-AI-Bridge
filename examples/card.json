@@ -1,0 +1,13 @@
+{
+  "format": "figma-ai-bridge/1",
+  "title": "Карточка заметки",
+  "commands": [
+    {"op":"create","key":"note","type":"FRAME","props":{"name":"Заметка · Пример","width":370,"heightMode":"HUG","layout":"VERTICAL","pad":[16,16,16,16],"gap":8,"radius":18,"fill":"#282829"}},
+    {"op":"create","key":"row","type":"FRAME","parent":"@note","props":{"name":"Шапка","layout":"HORIZONTAL","widthMode":"FILL","heightMode":"HUG","align":"CENTER","gap":8}},
+    {"op":"create","key":"title","type":"TEXT","parent":"@row","props":{"name":"Заголовок","text":"Квартира в Белграде","font":{"family":"Inter","style":"Semi Bold"},"fontSize":19,"fill":"#FFFFFF","widthMode":"FILL","autoResize":"HEIGHT","maxLines":1}},
+    {"op":"create","key":"time","type":"TEXT","parent":"@row","props":{"name":"Время","text":"11:42","fontSize":15,"fill":"#DADADA"}},
+    {"op":"create","key":"text","type":"TEXT","parent":"@note","props":{"name":"Превью","text":"Посмотреть квартиры в районе Врачар. Уточнить, входит ли отопление в стоимость аренды.","widthMode":"FILL","autoResize":"HEIGHT","fontSize":16,"lineHeight":21,"fill":"#F3F3F3","maxLines":2}},
+    {"op":"create","key":"chip","type":"FRAME","parent":"@note","props":{"name":"Тег","layout":"HORIZONTAL","pad":[4,10,4,10],"widthMode":"HUG","heightMode":"HUG","radius":7,"fill":"#557C19"}},
+    {"op":"create","key":"topic","type":"TEXT","parent":"@chip","props":{"name":"Тема","text":"Жильё","fontSize":15,"fill":"#FFFFFF"}}
+  ]
+}

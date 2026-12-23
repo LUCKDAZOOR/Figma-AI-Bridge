@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box} :root{--ink:#222326;--bg:#fff;--faint:#f5f5f6;--rule:#e5e6e8;--soft:#65686d;--green:#1d7547;--mint:#e4f6e8;--bad:#a12828;--err:#ffefeb;--btn:#242526;--txt:#fff}
+.figma-dark{--bg:#222325;--ink:#f7f7f7;--soft:#b7b9bf;--rule:#454649;--faint:#303235;--mint:#1f4333;--green:#7ae4a0;--err:#452825;--bad:#ffbcb9;--btn:#e6e9eb;--txt:#1b1b1d;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.42 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.13px}#app{display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;padding:15px 20px 11px;gap:10px}
+.pluginTitle{font-size:17px;font-weight:650;letter-spacing:-.4px}
+#where{margin-left:auto;max-width:185px;display:flex;align-items:center;gap:6px;color:var(--soft);font-size:12px}
+#where:before{content:'';border-radius:50%;width:7px;height:7px;background:#51be6b;flex-shrink:0}
+nav{display:flex;gap:12px;padding:0 20px;border-bottom:1px solid var(--rule)}
+button{cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px;line-height:1.2;color:inherit;background:var(--faint);border:none;font:inherit;font-weight:600;border-radius:11px;padding:10px 15px;transition:opacity .15s,background .15s}
+button:hover:enabled{opacity:.79}button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #53bf70;outline-offset:1px}
+nav button{padding:9px 5px 12px;color:var(--soft);font-weight:550;flex:1;background:none;border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav .chosen{color:var(--ink);border-color:var(--ink);font-weight:650}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:19px 20px 18px}
+section,.col{min-height:0;display:flex;flex-direction:column;flex:1;gap:13px}
+h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.62px;line-height:1.25;font-weight:650;margin-bottom:5px;overflow-wrap:anywhere}
+h2{font-size:14px;letter-spacing:-.2px;font-weight:600}
+p,.small,small{font-size:12px;color:var(--soft);line-height:1.48}
+b{font-weight:600}
+.wrap{overflow:auto;min-height:0;flex:1;padding:2px 1px;scrollbar-width:thin}
+.row{display:flex;align-items:center;gap:10px}.split{justify-content:space-between}
+.fill{flex:1;min-width:0}.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+[hidden]{display:none!important}.hint{background:var(--faint);border-radius:13px;padding:13px;overflow-wrap:anywhere}
+.main{color:var(--txt);background:var(--btn);height:44px;font-weight:600}.tool{padding:5px 7px;gap:5px;background:none;color:var(--green);font-size:12px}
+svg{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.tool svg{width:15px;height:15px}.scope{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);padding:11px 13px;border-radius:12px;margin:0 1px 8px;cursor:pointer}
+.scope:has(input:checked){background:var(--faint);border-color:var(--ink)}
+.scope:has(input:disabled){opacity:.52;cursor:default}
+.scope small{margin-top:2px}input{width:16px;height:16px;margin:0;accent-color:var(--green);flex-shrink:0}
+.check{padding:6px 1px;cursor:pointer;display:flex;align-items:center;gap:9px;font-size:12px}.check:has(input:disabled){opacity:.6}
+#exportActions>button{height:44px}.secondary{height:44px}
+textarea{width:100%;flex:1;resize:none;min-height:60px;background:var(--faint);border:1px solid var(--rule);color:var(--ink);border-radius:12px;padding:13px;line-height:1.55;font:12px/1.5 ui-monospace,Consolas,monospace}
+textarea.focus{border-color:var(--green);background:var(--mint)}
+#importCode:placeholder-shown{border-style:dashed}
+#importOpen{padding:9px 13px;font-size:12px}
+.safe{color:var(--green);background:var(--mint);border-radius:12px;padding:12px;display:flex;align-items:flex-start;gap:10px;font-size:12px}
+.safe p{margin-top:3px;color:var(--ink)}
+#previewHint{max-height:90px;overflow:auto;overflow-wrap:anywhere}
+#previewPage{overflow-wrap:anywhere;max-height:72px;overflow:auto}
+#previewRows>div,.item{padding:11px 2px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+#previewRows .small{max-height:132px;overflow-y:auto;line-height:1.55;white-space:pre-wrap;margin-top:3px}
+#previewRows strong{font-size:11px;color:var(--green);font-weight:600;margin-right:7px}
+#previewRows .id{color:var(--soft);font-size:11px;margin-left:6px}
+#status{max-height:84px;overflow:auto;flex-shrink:0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--green);background:var(--mint);padding:9px 12px;border-radius:10px}
+#status.error{background:var(--err);color:var(--bad)}
+#note{white-space:pre-line;overflow:auto;max-height:180px}.ok{background:var(--mint);color:var(--green);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.ok svg{width:26px;height:26px}.complete{justify-content:center;align-items:flex-start}
+#inventory .item:last-child{border-bottom:0}
+#previewName{max-height:58px;overflow:auto}
+details{margin-top:7px}summary{cursor:pointer}
+#extraTitles{padding:6px 2px;white-space:pre-line;max-height:124px;overflow:auto}
+body.busy nav,body.busy main{pointer-events:none}body.busy{cursor:wait}
+
+</style></head>
+<body><div id="app">
+<header><div class="pluginTitle">Figma-AI-Bridge</div><div id="where"><span class="ell" id="page">Figma</span></div></header>
+<nav><button data-tab="out" class="chosen">Экспорт</button><button data-tab="edit">Правки</button><button data-tab="layouts">Макеты</button><button data-tab="import">Импорт</button></nav>
+<main>
+<section id="out">
+<div><h1>Структура макета</h1><p>Сохрани JSON и прикрепи его в чат вместе с задачей.</p></div>
+<div class="wrap">
+<label class="scope"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M9 9l4 10 2-4 4-2z"/></svg><div class="fill"><b>Выделение</b><small class="ell" id="selName">Выдели слой на холсте</small></div><input id="sel" type="radio" name="scope" value="selection" checked></label>
+<label class="scope"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 13h6m-6 4h4"/></svg><div class="fill"><b>Текущая страница</b><small class="ell" id="curName"></small></div><input type="radio" name="scope" value="page" id="pg"></label>
+<label class="scope"><svg viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><div class="fill"><b>Весь файл</b><small class="ell" id="docName"></small></div><input type="radio" name="scope" value="file"></label>
+<label class="check"><input type="checkbox" id="hidden">Включить скрытые слои</label>
+</div>
+<div class="row split"><p class="fill">В JSON войдут тексты слоёв.<br>Отправки в сеть нет.</p><button id="png" class="tool">Сохранить PNG</button></div>
+<div id="exportActions" class="row"><button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H4v12h1"/></svg>Копировать</button><button id="save" class="main fill"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Сохранить JSON</button></div>
+</section>
+<section id="edit" hidden>
+<div><h1>Применить правки</h1><p>Вставь JSON из чата или перетащи файл в поле.</p></div>
+<div class="row split"><button class="tool" id="open">Открыть файл</button><input id="file" type="file" accept=".json,application/json" hidden><button class="tool" id="clear">Очистить</button></div>
+<textarea id="code" spellcheck="false" placeholder="Вставь JSON с командами из чата" aria-label="Команды JSON"></textarea>
+<div class="hint row"><div class="fill"><b>Проверить на примере</b><p>Переключатель со Smart Animate</p></div><button id="example" class="tool">Загрузить</button></div>
+<button class="main" id="check">Проверить изменения</button>
+</section>
+<section id="preview" hidden>
+<div><h1 id="previewName"></h1><p id="previewPage"></p></div>
+<div class="wrap" id="previewRows"></div>
+<p id="previewHint"></p>
+<div class="row"><button class="secondary" id="back">Назад</button><button class="main fill" id="apply">Применить</button></div>
+</section>
+<section id="layouts" hidden>
+<div><h1>Макеты Auto Layout</h1><p>Auto Layout для 12 экранов и отдельной «Библиотеки» из «Интерфейса v4».</p></div>
+<div class="row split"><b id="found">Поиск по страницам…</b><button class="tool" id="rescan">Обновить</button></div>
+<div class="wrap" id="inventory"></div>
+<div id="extras" hidden><label class="check"><input type="checkbox" id="complete"><b id="countLabel"></b></label><p class="ell" id="addWhere"></p></div>
+<p id="warning"></p>
+<button class="main" id="migrate" disabled>Собрать макеты</button>
+</section>
+<section id="import" hidden>
+<div><h1>Импорт в новые фреймы</h1><p>Открой JSON из чата или вставь команды в поле.</p></div>
+<div class="row"><button id="importOpen"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM12 17V10m-3 3 3-3 3 3"/></svg>Открыть JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden><button class="tool" id="importExample">Пример</button><div class="fill"></div><button class="tool" id="importClear">Очистить</button></div>
+<textarea id="importCode" spellcheck="false" placeholder="Перетащи сюда .json или вставь текст из чата" aria-label="JSON для новых фреймов"></textarea>
+<div class="safe"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H4v12h1m6-1 2.5 2.5L18 12"/></svg><div><b>Оригиналы останутся на месте</b><p>Bridge найдёт слои по ID во всём файле и создаст новые фреймы на текущей странице.</p></div></div>
+<button class="main" id="importCheck" disabled>Проверить импорт</button>
+</section>
+<section id="done" hidden>
+<div class="col complete"><div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+<div><h1 id="successTitle"></h1><p id="note"></p></div>
+<p>Отменить последнее применение можно через Ctrl+Z или ⌘Z.</p></div>
+<div class="row"><button id="return" class="secondary">Продолжить</button><button class="main fill" id="close">Закрыть</button></div>
+</section>
+<section id="manualCopy" hidden><div><h1>Скопируй JSON</h1><p>Нажми Ctrl+C или ⌘C, затем вставь в чат.</p></div><textarea readonly id="manual"></textarea><button class="main" id="exportBack">К экспорту</button></section>
+<div id="status" hidden role="status"></div>
+</main></div>
+<script>
+const $=id=>document.getElementById(id)
+const tabs=Array.from(document.querySelectorAll('nav button'))
+let active='out',sample='',count=0,auto=true,pending=false,prior='edit'
+const label=(id,t)=>{$(id).textContent=t}
+function status(s='',bad=false){$('status').hidden=!s;$('status').className=bad?'error':'';label('status',s)}
+function busy(on){pending=on;document.body.classList.toggle('busy',on);$('code').readOnly=$('importCode').readOnly=on}
+function send(type,data={},hint=''){
+ if(pending)return
+ if(hint){status(hint);busy(true)}
+ parent.postMessage({pluginMessage:{type,...data}},'*')
+}
+function go(name){
+ active=name;status()
+ for(const n of document.querySelectorAll('section'))n.hidden=n.id!==name
+ for(const n of tabs)n.classList.toggle('chosen',n.dataset.tab===(name==='preview'||name==='done'?prior:name==='manualCopy'?'out':name))
+ if(name==='layouts')refresh()
+}
+tabs.forEach(n=>n.onclick=()=>go(n.dataset.tab))
+function saveFile(data,name,mime){
+ const url=URL.createObjectURL(new Blob([data],{type:mime}))
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000)
+}
+function exportJson(mode){const scope=document.querySelector('[name=scope]:checked')?.value
+ if(!scope)return status('Выбери область экспорта.',true)
+ send('export',{mode,scope,hidden:$('hidden').checked},'Читаю слои…')
+}
+$('copy').onclick=()=>exportJson('copy')
+$('save').onclick=()=>exportJson('save')
+$('png').onclick=()=>send('png',{},'Готовлю PNG выделенного слоя…')
+$('exportBack').onclick=()=>go('out')
+document.querySelectorAll('[name=scope]').forEach(x=>x.onchange=()=>{auto=false;status()})
+function copyText(s){
+ const t=$('manual');go('manualCopy');t.value=s;t.focus();t.select()
+ let ok=false
+ try{ok=document.execCommand('copy')}catch(e){}
+ if(ok){t.value='';go('out');status('JSON скопирован. Вставь его в чат.')}
+}
+function editor(prefix){
+ const get=id=>$(prefix?prefix+id[0].toUpperCase()+id.slice(1):id)
+ const code=get('code'),check=get('check'),file=get('file')
+ function update(){check.disabled=!code.value.trim();status()}
+ function reset(){code.value='';update()}
+ get('clear').onclick=()=>{reset();code.focus()}
+ get('example').onclick=()=>{code.value=sample;update();code.scrollTop=0}
+ code.oninput=update;update()
+ get('open').onclick=()=>file.click()
+ async function readFile(files){
+  if(!files.length)return
+  reset()
+  try{
+   if(files.length!==1)throw Error('Загружай по одному JSON за раз.')
+   const f=files[0]
+   if(f.size>5000000)throw Error('Слишком большой файл.')
+   code.value=await f.text();update();status('Загружен '+f.name)
+  }catch(e){status(e.message,true)}
+ }
+ file.onchange=()=>{readFile(file.files);file.value=''}
+ code.ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();code.classList.add('focus')}}
+ code.ondragleave=()=>code.classList.remove('focus')
+ code.ondrop=e=>{code.classList.remove('focus');if(e.dataTransfer.files.length){e.preventDefault();readFile(e.dataTransfer.files)}}
+ check.onclick=()=>send(prefix?'previewImport':'preview',{raw:code.value},'Проверяю слои и шрифты…')
+ return reset
+}
+const resets={edit:editor(''),import:editor('import')}
+$('back').onclick=()=>go(prior)
+$('apply').onclick=()=>prior==='import'?send('applyImport',{},'Создаю новые фреймы…'):send('apply',{},'Вношу правки…')
+$('return').onclick=()=>{if(resets[prior])resets[prior]();go(prior)}
+$('close').onclick=()=>send('close')
+const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a}
+function show(m){
+ prior=m.importing?'import':'edit'
+ label('apply',m.importing?'Создать новые фреймы':'Применить')
+ label('previewHint',m.importing?(m.copies.length?'Правки только в копиях — '+m.copies.join(', ')+'. ':'')+'Новые фреймы появятся справа. Исходные слои сохранятся.':'Правки затронут указанные слои. Для отмены после применения используй Ctrl+Z или ⌘Z.')
+ $('previewHint').classList.toggle('safe',!!m.importing)
+ const target=m.importing?(m.sourcePages?.length?m.sourcePages.map(name=>'«'+name+'»').join(', ')+' → ':'На странице ')+'«'+m.page+'»':m.page
+ go('preview');label('previewName',m.title);label('previewPage',target+'  ·  Команд в пакете — '+m.rows.length)
+ const list=$('previewRows');list.replaceChildren()
+ for(const r of m.rows){
+  const block=el('div');block.append(el('strong','',r.action),el('b','',r.name),el('span','id',r.ref),el('div','small',r.detail))
+  list.append(block)
+ }
+ list.scrollTop=0
+}
+function refresh(){ $('migrate').disabled=true;send('inventory',{},'Ищу макеты по всему файлу…') }
+$('rescan').onclick=refresh
+const checked=()=>Array.from(document.querySelectorAll('#inventory input:checked')).map(x=>x.value)
+function recalc(){
+ const n=checked().length+($('complete').checked?count:0)
+ $('migrate').disabled=n===0
+ label('migrate',n?'Применить Auto Layout · '+n:'Выбери макеты')
+}
+$('migrate').onclick=()=>{prior='layouts';send('migrate',{selected:checked(),complete:$('complete').checked},'Собираю экраны и компоненты…')}
+$('complete').onchange=recalc
+function inventory(m){
+ const list=$('inventory');list.replaceChildren()
+ label('found','Найдено — '+m.items.length+'   ·   Обновлено — '+m.items.filter(x=>x.done).length)
+ for(const i of m.items){
+  const x=el('label','check item'),chk=el('input');chk.type='checkbox';chk.checked=!i.done;chk.disabled=i.done;chk.value=i.id;chk.onchange=recalc
+  const txt=el('div','fill');txt.append(el('b','ell',i.label+(i.index===13?' · Интерфейс v4':'')),el('small','ell',i.page+(i.done?' · Уже готово':'')));x.append(chk,txt);list.append(x)
+ }
+ count=m.add.length
+ $('extras').hidden=!count;$('complete').checked=count>0
+ label('countLabel','Добавить недостающие экраны ('+count+')');label('addWhere','На странице «'+m.where+'»')
+ for(const s of m.skipped)list.append(el('p','item',s))
+ if(count){for(const s of m.add)list.append(el('p','item','+  '+s))}
+ label('warning',m.items.some(x=>!x.done)?'Экспортированные экраны будут заменены шаблонами. Ручные правки останутся в скрытых копиях «Figma-AI-Bridge · До Auto Layout».':count?'Будут созданы редактируемые экраны и локальные компоненты.':'Все найденные экраны уже обновлены.')
+ recalc()
+}
+window.onmessage=e=>{
+ const m=e.data.pluginMessage
+ if(!m||m.type==='preview'&&!Array.isArray(m.rows)||m.type==='inventory'&&!Array.isArray(m.items))return
+ if(m.type==='state'){
+  label('page',m.page);label('curName',m.page);label('docName',m.document)
+  label('selName',m.count?m.first+(m.count>1?' и ещё '+(m.count-1):''):'Выдели слой на холсте')
+  $('png').disabled=m.count!==1;$('png').title='Снимок одного выделенного слоя'
+  $('sel').disabled=!m.count
+  if(auto||($('sel').checked&&!m.count)){(m.count?$('sel'):$('pg')).checked=true}
+  return
+ }
+ if(m.type==='example'){sample=m.text;return}
+ busy(false);status()
+ if(m.type==='error'){if(m.request==='apply'||m.request==='applyImport')go(prior);status(m.message,true);return}
+ if(m.type==='inventory')inventory(m)
+ if(m.type==='preview')show(m)
+ if(m.type==='success'){
+  go('done');label('successTitle',m.title);label('note',[m.message,...(m.issues||[])].join('\n'))
+ }
+ if(m.type==='image'){saveFile(m.bytes,'figma-ai-bridge-selection.png','image/png');status('PNG подготовлен для скачивания.')}
+ if(m.type==='exported'){
+  if(m.mode==='copy')copyText(m.json)
+  else{saveFile(m.json,m.name,'application/json');status('Слоёв в JSON — '+m.count+'.'+(m.warnings?' Замечаний в файле — '+m.warnings+'.':''))}
+ }
+}
+send('ready')
+</script></body></html>

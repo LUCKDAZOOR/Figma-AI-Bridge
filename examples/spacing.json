@@ -1,0 +1,5 @@
+{
+  "format":"figma-ai-bridge/1",
+  "title":"Интервал и отступы выбранного вертикального фрейма",
+  "commands":[{"op":"set","target":"$selection","expect":{"type":"FRAME","layout":"VERTICAL"},"props":{"gap":12,"pad":[16,16,16,16]}}]
+}

@@ -1,0 +1,199 @@
+{
+  "format": "figma-ai-bridge/1",
+  "title": "Переключатель «Связанные записи»",
+  "commands": [
+    {
+      "op": "create",
+      "type": "FRAME",
+      "key": "board",
+      "props": {
+        "name": "Figma-AI-Bridge · Пример",
+        "width": 378,
+        "height": 292,
+        "layout": "VERTICAL",
+        "pad": [
+          26,
+          24,
+          26,
+          24
+        ],
+        "gap": 22,
+        "fill": "#F4F4F5",
+        "radius": 26
+      }
+    },
+    {
+      "op": "create",
+      "type": "TEXT",
+      "key": "title",
+      "parent": "@board",
+      "props": {
+        "name": "Заголовок",
+        "text": "Связанные записи",
+        "fontSize": 23,
+        "font": {
+          "family": "Inter",
+          "style": "Semi Bold"
+        },
+        "fill": "#262628"
+      }
+    },
+    {
+      "op": "create",
+      "type": "COMPONENT",
+      "key": "off",
+      "parent": "@board",
+      "props": {
+        "name": "Режим=Выкл",
+        "width": 62,
+        "height": 36,
+        "radius": 18,
+        "layout": "HORIZONTAL",
+        "pad": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "align": "CENTER",
+        "justify": "MIN",
+        "fill": "#A5A7AB"
+      }
+    },
+    {
+      "op": "create",
+      "type": "ELLIPSE",
+      "key": "offDot",
+      "parent": "@off",
+      "props": {
+        "name": "Ползунок",
+        "width": 28,
+        "height": 28,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "op": "create",
+      "type": "COMPONENT",
+      "key": "on",
+      "parent": "@board",
+      "props": {
+        "name": "Режим=Вкл",
+        "width": 62,
+        "height": 36,
+        "radius": 18,
+        "layout": "HORIZONTAL",
+        "pad": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "align": "CENTER",
+        "justify": "MAX",
+        "fill": "#53C45E"
+      }
+    },
+    {
+      "op": "create",
+      "type": "ELLIPSE",
+      "key": "onDot",
+      "parent": "@on",
+      "props": {
+        "name": "Ползунок",
+        "width": 28,
+        "height": 28,
+        "fill": "#FFFFFF"
+      }
+    },
+    {
+      "op": "variants",
+      "key": "switch",
+      "name": "Переключатель",
+      "items": [
+        "@off",
+        "@on"
+      ]
+    },
+    {
+      "op": "set",
+      "target": "@switch",
+      "props": {
+        "layout": "HORIZONTAL",
+        "width": 330,
+        "height": 78,
+        "pad": [
+          20,
+          18,
+          20,
+          18
+        ],
+        "gap": 20,
+        "align": "CENTER",
+        "fill": "#FFFFFF",
+        "radius": 16
+      }
+    },
+    {
+      "op": "link",
+      "target": "@off",
+      "to": "@on",
+      "action": "CHANGE_TO",
+      "animation": "SMART_ANIMATE",
+      "ms": 200
+    },
+    {
+      "op": "link",
+      "target": "@on",
+      "to": "@off",
+      "action": "CHANGE_TO",
+      "animation": "SMART_ANIMATE",
+      "ms": 200
+    },
+    {
+      "op": "create",
+      "type": "FRAME",
+      "key": "row",
+      "parent": "@board",
+      "props": {
+        "name": "Настройка",
+        "layout": "HORIZONTAL",
+        "width": 330,
+        "height": 72,
+        "pad": [
+          18,
+          16,
+          18,
+          16
+        ],
+        "gap": 14,
+        "align": "CENTER",
+        "fill": "#282829",
+        "radius": 16
+      }
+    },
+    {
+      "op": "create",
+      "type": "TEXT",
+      "key": "note",
+      "parent": "@row",
+      "props": {
+        "name": "Подпись",
+        "text": "Показать связи",
+        "fontSize": 17,
+        "fill": "#FFFFFF",
+        "widthMode": "FILL",
+        "autoResize": "HEIGHT"
+      }
+    },
+    {
+      "op": "instance",
+      "key": "demo",
+      "source": "@off",
+      "parent": "@row",
+      "props": {
+        "name": "Показать связи"
+      }
+    }
+  ]
+}

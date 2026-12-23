@@ -1,0 +1,8 @@
+{
+ "name":"figma-ai-bridge","version":"1.3.0","private":true,
+ "scripts":{
+   "build":"tsc && esbuild source/app.ts --bundle --target=es2017 --format=iife --charset=utf8 --outfile=Plugin/code.js",
+   "test":"npm run build && esbuild source/protocol.ts --bundle --target=es2017 --format=cjs --charset=utf8 --outfile=tests/protocol.cjs && node tests/test.cjs"
+ },
+ "devDependencies":{"@figma/plugin-typings":"1.143.0","esbuild":"0.28.2","typescript":"5.9.3"}
+}
